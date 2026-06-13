@@ -1,0 +1,56 @@
+{
+  "intent": "rm_fraud_complaint",
+  "title": "RM Fraud or Misconduct Complaint — Immediate Escalation Required",
+  "question_patterns": [
+    "Mera RM fraud kar raha hai",
+    "My relationship manager took money from me",
+    "RM ne paise liye aur kaam nahi kiya",
+    "Complaint against my RM for cheating",
+    "Relationship manager misconduct report karna hai",
+    "RM ne mujhse bribe manga",
+    "I want to file a complaint against my RM",
+    "RM is threatening me, what to do"
+  ],
+  "canonical_answer": "Complaints against Relationship Managers involving fraud, financial misconduct, bribery, or threats are treated as the highest-priority incidents at BASIC. These complaints must not be handled at the frontline support level. The support executive's role is limited to: (1) acknowledging the complaint immediately and assuring the partner that the matter will be treated confidentially, (2) collecting the basic facts in writing, and (3) escalating to the DSA Head within 15 minutes.\n\nUnder no circumstances should the support executive attempt to investigate the complaint, confront or inform the accused RM, discuss the complaint details with any other team member other than the DSA Head, or delay escalation to gather more information.\n\nAll RM fraud and misconduct complaints are handled exclusively by the DSA Head and, if warranted, the legal and compliance team. The partner should be assured that their identity as the complainant will be protected and that retaliation against a partner for making a complaint in good faith is strictly prohibited by BASIC's partner code of conduct.",
+  "required_fields": [
+    {
+      "field": "complainant_agent_code",
+      "description": "Agent code of the partner making the complaint",
+      "example": "AGT-00734"
+    },
+    {
+      "field": "accused_rm_name",
+      "description": "Full name of the accused Relationship Manager",
+      "example": "Vikram Mehta"
+    },
+    {
+      "field": "incident_description",
+      "description": "Brief description of the alleged fraud or misconduct",
+      "example": "RM demanded INR 5,000 in cash to process a payout that was already due"
+    },
+    {
+      "field": "date_of_incident",
+      "description": "Date on which the incident occurred or was discovered",
+      "example": "2024-08-10"
+    }
+  ],
+  "executive_checklist": [
+    "Acknowledge the complaint to the partner immediately — use empathetic and neutral language",
+    "Do NOT discuss the complaint with the accused RM or any other RM",
+    "Collect: complainant's agent code, accused RM's name, brief incident description, and date of incident",
+    "Create a ticket marked HIGH PRIORITY and CONFIDENTIAL — restrict ticket visibility to DSA Head only",
+    "Escalate to DSA Head at dsa-head@basic.in within 15 minutes via email and phone call",
+    "Confirm to the partner that the complaint has been escalated and provide a reference ticket number"
+  ],
+  "escalation_rule": "IMMEDIATE escalation to DSA Head is mandatory. This is a non-negotiable escalation. Do not attempt any resolution or investigation at the support level. If the DSA Head is unreachable, escalate to the next senior leadership contact. No SLA extension applies — 15-minute escalation window is firm.",
+  "do_not": [
+    "Never confront, inform, or involve the accused RM in any way",
+    "Never share the complainant's identity or complaint details with anyone other than the DSA Head",
+    "Never delay escalation to collect more information",
+    "Never attempt to mediate or resolve the complaint at the support level",
+    "Never dismiss the complaint without escalation regardless of how it sounds"
+  ],
+  "source_ticket_ids": ["ZD-9901", "ZD-9902"],
+  "version": 1,
+  "owner": "dsa-head@basic.in"
+}

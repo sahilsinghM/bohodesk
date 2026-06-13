@@ -1,0 +1,63 @@
+{
+  "intent": "kyc_osv_otp_activation",
+  "title": "KYC Verification, OSV Scheduling, and OTP / Agent Code Activation Issues",
+  "question_patterns": [
+    "OTP nahi aa raha mujhe activation ke liye",
+    "My agent code is not activated yet",
+    "KYC pending hai, kab hoga",
+    "OSV schedule karo please",
+    "OTP not received on mobile",
+    "Activation blocked — what to do",
+    "KYC documents submit kiye par abhi tak activate nahi hua",
+    "On-site verification kab aayenge"
+  ],
+  "canonical_answer": "Agent code activation at BASIC follows a structured KYC and verification workflow designed to comply with lender onboarding requirements. The end-to-end process involves four stages: document submission, On-Site Verification (OSV), OTP-based digital consent, and final code activation.\n\nDocument submission: The applicant must provide PAN card, Aadhaar card (both sides), a cancelled cheque or bank statement, and a passport-size photograph. All documents must be self-attested and clearly legible.\n\nOSV (On-Site Verification): A BASIC or lender representative visits the applicant's registered business address to verify documents in person. OSV is typically scheduled within 2–3 working days of complete document submission. The applicant must be present in person during OSV.\n\nOTP verification: After OSV, the applicant receives a one-time password on the mobile number registered during onboarding. This OTP must be entered within 10 minutes. Common reasons for OTP failure include: incorrect mobile number entered during onboarding, mobile on DND (Do Not Disturb) registry, and telecom delivery delays. The OTP can be resent up to 3 times.\n\nFinal activation: Once OTP is verified successfully, the agent code is activated within 24–48 hours and a welcome email is sent with login credentials.\n\nIf the OTP continues to fail after 3 attempts or 24 hours, the case is escalated to the lender's KYC team for manual resolution.",
+  "required_fields": [
+    {
+      "field": "agent_code",
+      "description": "The applicant's agent code (may be pending activation)",
+      "example": "AGT-00892"
+    },
+    {
+      "field": "applicant_name",
+      "description": "Full legal name of the applicant as per KYC documents",
+      "example": "Suresh Kumar Verma"
+    },
+    {
+      "field": "applicant_mobile",
+      "description": "Mobile number registered during onboarding (10 digits)",
+      "example": "9876543210"
+    },
+    {
+      "field": "kyc_document_type",
+      "description": "Type of identity document submitted (PAN, Aadhaar, etc.)",
+      "example": "PAN + Aadhaar"
+    },
+    {
+      "field": "issue_description",
+      "description": "Specific issue the applicant is facing (OTP not received / OSV not scheduled / KYC rejected)",
+      "example": "OTP not received on mobile despite multiple attempts"
+    }
+  ],
+  "executive_checklist": [
+    "Collect agent_code, applicant_name, applicant_mobile, and a clear description of the issue",
+    "Check activation status in the onboarding system — confirm whether stage is: Documents Pending / OSV Pending / OTP Pending / Activated",
+    "Verify the mobile number registered in the system matches what the applicant states",
+    "Check if the applicant's mobile number is flagged on the DND (Do Not Disturb) registry",
+    "If OTP is pending: trigger an OTP resend from the admin panel and ask applicant to check within 5 minutes",
+    "If OSV is pending: check the OSV schedule in the field ops calendar; if not yet scheduled, raise a scheduling request to the field ops team with applicant's address and availability",
+    "Verify all KYC documents are present and legible in the system (PAN, Aadhaar front+back, bank proof, photo)",
+    "If all steps check out but still not activated after 48h of successful OTP, escalate to lender KYC team with full case details"
+  ],
+  "escalation_rule": "Escalate to the lender's KYC team if: (a) OTP issue persists for more than 24 hours despite resend attempts, (b) OSV has not been scheduled within 3 working days of complete document submission, or (c) KYC was rejected and the rejection reason is unclear. Include the full case timeline in the escalation.",
+  "do_not": [
+    "Never share an OTP on behalf of the applicant — the OTP must be entered by the applicant directly",
+    "Never approve activation manually without successful OSV and OTP completion",
+    "Never skip the OSV step even if all documents appear complete and correct",
+    "Never register a different mobile number without a formal mobile update request and ID verification",
+    "Never confirm an activation date or time without checking the actual system status"
+  ],
+  "source_ticket_ids": ["ZD-6001", "ZD-6002", "ZD-6003", "ZD-6004", "ZD-6005"],
+  "version": 1,
+  "owner": "kyc-ops@basic.in"
+}

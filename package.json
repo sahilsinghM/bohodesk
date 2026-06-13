@@ -1,0 +1,20 @@
+{
+  "name": "bohodesk-kb",
+  "version": "1.0.0",
+  "description": "Partner Support Knowledge Base — KB-A (Supabase/pgvector) + KB-B (Zoho Desk)",
+  "scripts": {
+    "ingest": "ts-node scripts/ingest_articles.ts",
+    "mine": "ts-node scripts/mine_tickets.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.43.0",
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5",
+    "openai": "^4.52.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.3"
+  }
+}

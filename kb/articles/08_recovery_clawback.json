@@ -1,0 +1,63 @@
+{
+  "intent": "recovery_clawback",
+  "title": "Payout Recovery and Clawback Notice Resolution",
+  "question_patterns": [
+    "Mujhe recovery notice aayi hai, kyun?",
+    "Mere payout se paisa kat gaya clawback ke liye",
+    "Recovery kyon ho rahi hai mere case mein",
+    "Loan foreclose ho gaya aur ab recovery aa rahi",
+    "NPA wale case ki recovery samjhao",
+    "Instalment mein recovery leni hai mujhe",
+    "I received a clawback notice, what does this mean",
+    "Payout recovery dispute karna hai"
+  ],
+  "canonical_answer": "Payout recovery (also called a clawback) is a reversal of commission that was already paid to a partner when the underlying loan case becomes ineligible for that commission. BASIC's clawback policy is governed by lender agreements and is triggered by specific events within a defined lock-in period after disbursement.\n\nThe primary triggers for a clawback are: (1) Loan foreclosure within the lock-in period — most lenders define this as 6–12 months from disbursement; if the borrower repays the loan in full within this window, the commission is fully or partially clawed back. (2) NPA (Non-Performing Asset) classification — if the borrower's EMI defaults cause the loan to be classified NPA, the payout on that case is subject to recovery per the lender's policy. (3) Fraud or policy breach — if the case is found to involve document fraud or a violation of BASIC's partner code of conduct.\n\nThe recovery amount is deducted from the partner's upcoming payout cycle. For large recovery amounts, BASIC may offer an instalment recovery plan — typically spreading the recovery over 2–4 payout cycles — upon written request.\n\nPartners have the right to dispute a recovery if they believe the clawback trigger is incorrect. A written dispute must be submitted within 15 calendar days of the recovery notice date. All disputes are reviewed by the Finance team in coordination with the lender.",
+  "required_fields": [
+    {
+      "field": "agent_code",
+      "description": "The partner's agent code",
+      "example": "AGT-00567"
+    },
+    {
+      "field": "app_id",
+      "description": "The loan application ID of the case being clawed back (B00X... format)",
+      "example": "B00912345"
+    },
+    {
+      "field": "recovery_amount",
+      "description": "The total recovery amount as stated in the notice (INR)",
+      "example": "12500.00"
+    },
+    {
+      "field": "recovery_reason",
+      "description": "Reason stated in the recovery notice (foreclosure / NPA / fraud / policy breach)",
+      "example": "Loan foreclosed within 6-month lock-in period"
+    },
+    {
+      "field": "emi_count",
+      "description": "Number of instalment EMIs requested for recovery (if seeking instalment plan)",
+      "example": "3"
+    }
+  ],
+  "executive_checklist": [
+    "Pull the recovery notice from the system and share a copy with the partner via ticket",
+    "Verify the recovery reason in the system — check if the loan is: foreclosed / NPA / fraud flag / policy breach",
+    "Check the original disbursement date of the case and calculate if the foreclosure/NPA occurred within the lock-in period per the lender's terms",
+    "Calculate the net payout for the current cycle: gross payout minus recovery amount — confirm this matches what will be credited",
+    "If the partner requests an instalment recovery plan: check if the recovery amount qualifies (typically >10,000 INR) and create the EMI schedule (2–4 cycles)",
+    "Document partner's acknowledgment of the recovery notice in the ticket",
+    "If partner wishes to dispute: collect written objection with reasons within the 15-day dispute window and route to Finance team",
+    "Confirm resolution and next payout timeline to partner"
+  ],
+  "escalation_rule": "Escalate to the legal team if: (a) partner formally disputes the recovery in writing and the loan is classified as NPA or involves a fraud investigation, (b) recovery amount exceeds INR 50,000 and partner disputes it, or (c) the partner alleges the clawback trigger event did not actually occur (e.g., claims loan was not foreclosed).",
+  "do_not": [
+    "Never waive or reduce a recovery amount without written approval from the Finance Head",
+    "Never share recovery details or case information belonging to other partners",
+    "Never commit to reversing a recovery before the dispute investigation is complete",
+    "Never accept a verbal dispute — all disputes must be in writing via email or ticket",
+    "Never adjust the recovery amount in the system without Finance team instruction"
+  ],
+  "source_ticket_ids": ["ZD-8001", "ZD-8002", "ZD-8003", "ZD-8004", "ZD-8005"],
+  "version": 1,
+  "owner": "finance-ops@basic.in"
+}

@@ -1,0 +1,209 @@
+{
+  "name": "KB Sync — Zoho Desk Webhook to Supabase",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "zoho-kb-sync",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Webhook — Zoho KB Event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "zoho-kb-sync-webhook"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://desk.zoho.in/api/v1/articles/{{$json.body.entityId}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Zoho-oauthtoken {{$env.ZOHO_DESK_TOKEN}}"
+            },
+            {
+              "name": "orgId",
+              "value": "={{$env.ZOHO_DESK_ORG_ID}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-fetch-article",
+      "name": "Fetch Article from Zoho Desk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const article = $input.item.json;\n\n// Build the text to embed\nconst textToEmbed = [\n  article.title || '',\n  article.summary || '',\n  (article.answer || '').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim()\n].filter(Boolean).join(' ');\n\n// Map Zoho article fields to our KB schema\nreturn {\n  intent: article.tags?.[0] || 'zoho_kb_imported',\n  title: article.title,\n  question_patterns: [article.title],\n  canonical_answer: (article.answer || '').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim(),\n  required_fields: [],\n  executive_checklist: [],\n  escalation_rule: null,\n  do_not: [],\n  source_ticket_ids: [],\n  version: article.latestVersion || 1,\n  owner: article.author?.name || 'zoho-import',\n  textToEmbed\n};"
+      },
+      "id": "node-transform",
+      "name": "Transform Article",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "resource": "embedding",
+        "model": "text-embedding-3-small",
+        "input": "={{$json.textToEmbed}}",
+        "options": {
+          "dimensions": 1536
+        }
+      },
+      "id": "node-openai-embed",
+      "name": "OpenAI — Generate Embedding",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.3,
+      "position": [960, 300],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-credentials",
+          "name": "OpenAI API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const articleData = $('Transform Article').item.json;\nconst embeddingData = $input.item.json;\n\n// Extract embedding vector\nconst embedding = embeddingData.data?.[0]?.embedding || embeddingData.embedding;\n\nreturn {\n  intent: articleData.intent,\n  title: articleData.title,\n  question_patterns: articleData.question_patterns,\n  canonical_answer: articleData.canonical_answer,\n  required_fields: JSON.stringify(articleData.required_fields),\n  executive_checklist: JSON.stringify(articleData.executive_checklist),\n  escalation_rule: articleData.escalation_rule,\n  do_not: articleData.do_not,\n  source_ticket_ids: articleData.source_ticket_ids,\n  version: articleData.version,\n  owner: articleData.owner,\n  embedding: JSON.stringify(embedding),\n  published: true,\n  updated_at: new Date().toISOString()\n};"
+      },
+      "id": "node-merge",
+      "name": "Merge Article + Embedding",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1200, 300]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "tableId": "kb_articles",
+        "onConflict": "intent",
+        "data": {
+          "intent": "={{$json.intent}}",
+          "title": "={{$json.title}}",
+          "question_patterns": "={{$json.question_patterns}}",
+          "canonical_answer": "={{$json.canonical_answer}}",
+          "required_fields": "={{$json.required_fields}}",
+          "executive_checklist": "={{$json.executive_checklist}}",
+          "escalation_rule": "={{$json.escalation_rule}}",
+          "do_not": "={{$json.do_not}}",
+          "source_ticket_ids": "={{$json.source_ticket_ids}}",
+          "version": "={{$json.version}}",
+          "owner": "={{$json.owner}}",
+          "embedding": "={{$json.embedding}}",
+          "published": "={{$json.published}}",
+          "updated_at": "={{$json.updated_at}}"
+        }
+      },
+      "id": "node-supabase-upsert",
+      "name": "Supabase — Upsert kb_articles",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [1440, 300],
+      "credentials": {
+        "supabaseApi": {
+          "id": "supabase-credentials",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"status\": \"ok\", \"intent\": \"{{$('Merge Article + Embedding').item.json.intent}}\", \"ts\": \"{{new Date().toISOString()}}\"}"
+      },
+      "id": "node-respond",
+      "name": "Respond 200 OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1680, 300]
+    }
+  ],
+  "connections": {
+    "Webhook — Zoho KB Event": {
+      "main": [
+        [
+          {
+            "node": "Fetch Article from Zoho Desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Article from Zoho Desk": {
+      "main": [
+        [
+          {
+            "node": "Transform Article",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transform Article": {
+      "main": [
+        [
+          {
+            "node": "OpenAI — Generate Embedding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI — Generate Embedding": {
+      "main": [
+        [
+          {
+            "node": "Merge Article + Embedding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Article + Embedding": {
+      "main": [
+        [
+          {
+            "node": "Supabase — Upsert kb_articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase — Upsert kb_articles": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1.0.0",
+  "meta": {
+    "templateId": "bohodesk-kb-sync-v1",
+    "instanceId": "bohodesk"
+  },
+  "id": "kb-sync-workflow-001",
+  "tags": ["kb", "zoho-desk", "supabase", "sync"]
+}

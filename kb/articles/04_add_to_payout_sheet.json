@@ -1,0 +1,71 @@
+{
+  "intent": "add_case_payout_sheet",
+  "title": "Request to Add Case to Payout Sheet",
+  "question_patterns": [
+    "Please add my case to the payout sheet",
+    "Mera case payout sheet mein nahi hai, add karo",
+    "This loan is missing from the sheet — app ID B00198234",
+    "Unmapped case — please map it to my agent code",
+    "Case chahiye payout mein, disbursement ho gaya",
+    "My case is not in the payout sheet but MIS shows it",
+    "Please add this loan to my payout for this month",
+    "Agent code se case map nahi hua, kaise add hoga?"
+  ],
+  "canonical_answer": "Cases are added to the payout sheet only after they have been confirmed in the MIS (Management Information System). The MIS serves as the authoritative source for disbursement data, and no case can be added to the payout sheet without a corresponding MIS entry.\n\nThe process for adding a case to the payout sheet works as follows: Once a loan is disbursed, it appears in MIS within T+2 business days. The operations team then reconciles the MIS data against the agent code mapping master to automatically map cases to the correct partner. Typically, a correctly mapped case will appear in the payout sheet within T+3 working days of the MIS entry.\n\nIf a case is visible in MIS but not in the payout sheet, it may be because: (1) The agent_code on the application does not match an active entry in the mapping master, (2) The case was disbursed close to the MIS cut-off and will be picked up in the next cycle, or (3) A data entry error in the lender file has resulted in an incorrect or missing agent code.\n\nTo request manual addition of a case, the partner must provide all required fields. The support executive will verify the MIS entry and agent mapping before adding the case. Same-day confirmation is provided once the case is added and marked as 'Pending Release'.",
+  "required_fields": [
+    {
+      "field": "agent_code",
+      "description": "Partner's active DSA agent code",
+      "example": "AG-004521"
+    },
+    {
+      "field": "app_id",
+      "description": "Loan application ID in B00XXXXXX format",
+      "example": "B00198234"
+    },
+    {
+      "field": "customer_name",
+      "description": "Name of the loan customer as on application",
+      "example": "Ramesh Kumar Sharma"
+    },
+    {
+      "field": "disbursement_date",
+      "description": "Date of loan disbursement in YYYY-MM-DD format",
+      "example": "2025-03-08"
+    },
+    {
+      "field": "disbursement_amount",
+      "description": "Loan disbursement amount in INR as shown in MIS",
+      "example": "750000"
+    },
+    {
+      "field": "lender_name",
+      "description": "Name of the lending institution",
+      "example": "Axis Bank"
+    },
+    {
+      "field": "product",
+      "description": "Loan product category",
+      "example": "Home Loan"
+    }
+  ],
+  "executive_checklist": [
+    "Search MIS using the exact app_id provided — confirm the case exists with matching disbursement_amount and lender_name",
+    "Check the agent mapping master to verify that the agent_code is active and not flagged as inactive, suspended, or under review",
+    "Search the payout sheet to confirm no duplicate entry already exists for the same app_id",
+    "Verify that lender_name and product in the partner's request match what is recorded in MIS exactly",
+    "Add the case to the payout sheet with all required fields populated from MIS — do not use partner-provided figures if they differ from MIS",
+    "Set the row status to 'Pending Release' and note the date of addition",
+    "Confirm the addition to the partner via the support ticket or chat within the same business day"
+  ],
+  "escalation_rule": "Escalate to the mapping team if the agent_code does not appear in the mapping master or shows as inactive — do not add the case to the payout sheet until the agent_code status is resolved.",
+  "do_not": [
+    "Never add a case to the payout sheet without first verifying its presence in MIS — verbal or WhatsApp screenshots from the partner are not sufficient",
+    "Never modify the disbursement amount to match what the partner claims — always use the MIS-recorded figure",
+    "Never add the same app_id twice — always check for duplicate entries before adding",
+    "Never add a case for an agent_code that is inactive or not found in the mapping master"
+  ],
+  "source_ticket_ids": ["ZD-4001", "ZD-4002", "ZD-4003", "ZD-4004", "ZD-4005"],
+  "version": 1,
+  "owner": "payout-ops@basic.in"
+}

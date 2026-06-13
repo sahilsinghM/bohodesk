@@ -1,0 +1,56 @@
+{
+  "intent": "payout_status_partner",
+  "title": "Partner Payout Status Enquiry",
+  "question_patterns": [
+    "When will I receive my payout for this month?",
+    "Mera payout abhi tak nahi aaya, kya hua?",
+    "What is the status of my payment for March?",
+    "Payout nahi mila, please check karo",
+    "This month payout when will it come?",
+    "Where is my payment? It's already the 25th.",
+    "Mujhe apna payout status chahiye agent code ke saath",
+    "Payment still not credited to my account"
+  ],
+  "canonical_answer": "Partner payouts are processed on a monthly cycle. After the MIS cut-off date (typically the last working day of the month), the payout team reconciles all mapped and confirmed cases. Payouts are generally released between the 15th and 20th of the following calendar month, subject to the payout schedule published by the finance team.\n\nTo check your payout status: (1) Confirm that all your cases have been correctly mapped to your agent code in the MIS. (2) Verify that the disbursement dates fall within the relevant payout month. (3) Check whether your bank account details on record are correct and match the account you expect the credit in.\n\nIf the payout release date has passed and you have not received the payment, the support executive will check the payout sheet for your agent code and the relevant month. If a UTR (Unique Transaction Reference) has been generated, it means the payment has been initiated and may take 1–2 working days to reflect in your account depending on your bank.\n\nCommon reasons for delayed payout include: bank detail mismatch, inactive agent code, cases not appearing in MIS, or pending compliance documents. Please have your agent code, registered bank account last 4 digits, and the payout month ready when raising a query.",
+  "required_fields": [
+    {
+      "field": "agent_code",
+      "description": "Unique DSA/partner agent code assigned at onboarding",
+      "example": "AG-004521"
+    },
+    {
+      "field": "bank_account_last4",
+      "description": "Last 4 digits of the bank account where payout is expected",
+      "example": "7832"
+    },
+    {
+      "field": "month",
+      "description": "Payout month in YYYY-MM format",
+      "example": "2025-03"
+    },
+    {
+      "field": "amount_expected",
+      "description": "Approximate payout amount the partner is expecting, in INR",
+      "example": "12500"
+    }
+  ],
+  "executive_checklist": [
+    "Collect agent_code and confirm the payout month (YYYY-MM format)",
+    "Open the payout sheet and filter by agent_code and month — verify whether an entry exists",
+    "Confirm the bank account on record matches the last 4 digits provided by the partner",
+    "Check whether all relevant cases for that month are correctly mapped to the agent_code in MIS",
+    "Verify the release date status in the payout sheet (Pending / Released / On Hold)",
+    "If status is 'Released', check whether a UTR number has been generated and note it",
+    "Communicate the current status clearly to the partner — share UTR if available, or expected release date if still pending"
+  ],
+  "escalation_rule": "Escalate to the payout operations team if the payout sheet shows 'Released' status but the partner has not received the amount after 3 working days beyond the release date, or if the agent_code does not appear in the payout sheet at all despite the release date having passed.",
+  "do_not": [
+    "Never commit to a specific payment date without confirming the official payout schedule",
+    "Never confirm or quote the exact payout amount without cross-verifying it against the payout sheet",
+    "Never share payout details, UTR numbers, or bank account information of any other partner",
+    "Never advise the partner to contact the bank without first confirming that UTR has been generated"
+  ],
+  "source_ticket_ids": ["ZD-1001", "ZD-1002", "ZD-1003", "ZD-1004", "ZD-1005"],
+  "version": 1,
+  "owner": "payout-ops@basic.in"
+}

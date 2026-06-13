@@ -1,0 +1,56 @@
+{
+  "intent": "suspense_approval_pending",
+  "title": "Case in Suspense or Approval Queue — Escalation Required",
+  "question_patterns": [
+    "Mera case suspense mein hai kitne din se",
+    "Approval queue mein case stuck hai",
+    "Suspense se case kab niklega",
+    "Case approval pending for more than a week",
+    "Why is my application in suspense",
+    "Approval queue mein kab tak rahega",
+    "Case suspended hai, kya karu",
+    "Please clear my case from suspense queue"
+  ],
+  "canonical_answer": "Cases placed in the suspense or approval queue are under active review by BASIC's operations team and cannot be cleared or force-approved at the frontline support level. Cases are typically placed in suspense for one of the following reasons: (1) document verification is pending or documents are incomplete, (2) a data mismatch between the lender's system and BASIC's MIS requires manual reconciliation, (3) the case requires senior approval due to a policy exception (e.g., unusual disbursement amount, mapping anomaly), or (4) the lender has flagged the case for additional due diligence.\n\nThe standard turnaround time for suspense resolution is 3–5 working days. If a case remains in suspense beyond 5 working days without a status update, it is eligible for escalation to the ops lead.\n\nPartners are requested not to submit duplicate cases or attempt to re-submit the same application, as this can further delay resolution. The support executive will note the case details and provide the partner with an estimated resolution timeline based on the current queue status.",
+  "required_fields": [
+    {
+      "field": "agent_code",
+      "description": "The partner's agent code",
+      "example": "AGT-00211"
+    },
+    {
+      "field": "app_id",
+      "description": "The application ID of the case in suspense (B00X... format)",
+      "example": "B00784321"
+    },
+    {
+      "field": "days_in_suspense",
+      "description": "Approximate number of working days the case has been in suspense",
+      "example": "7"
+    },
+    {
+      "field": "suspense_reason",
+      "description": "Reason visible in the system for the suspense status, if any",
+      "example": "Document mismatch — Aadhaar name differs from application name"
+    }
+  ],
+  "executive_checklist": [
+    "Collect agent_code and app_id from the partner",
+    "Check the suspense queue in the ops system using the app_id — note the suspense reason and date entered",
+    "Calculate how many working days the case has been in suspense",
+    "If suspense duration is under 5 working days: inform partner of standard TAT and expected resolution date",
+    "If suspense duration is 5 or more working days: escalate to ops lead at ops-lead@basic.in with case details and suspense reason",
+    "Instruct partner not to resubmit the application while it is in suspense",
+    "Update partner with the current status and estimated resolution timeline"
+  ],
+  "escalation_rule": "Escalate to ops lead if case has been in the suspense queue for 5 or more working days without a status update or resolution. Include: app_id, agent_code, date entered in suspense, and the suspense reason. Mark the escalation ticket as medium priority.",
+  "do_not": [
+    "Never force-approve or manually clear a case from the suspense queue without ops team authorization",
+    "Never share the suspense details or reason for one partner's case with another partner",
+    "Never advise the partner to submit a duplicate or parallel application for the same loan",
+    "Never commit to a specific clearance date without checking the actual queue status"
+  ],
+  "source_ticket_ids": ["ZD-9910", "ZD-9911", "ZD-9912"],
+  "version": 1,
+  "owner": "ops-lead@basic.in"
+}

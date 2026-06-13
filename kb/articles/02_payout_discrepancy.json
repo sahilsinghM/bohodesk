@@ -1,0 +1,72 @@
+{
+  "intent": "payout_discrepancy",
+  "title": "Payout Amount Discrepancy / Wrong Amount Paid",
+  "question_patterns": [
+    "My payout is less than what I expected, please check",
+    "Mujhe kam payout mila hai, slab calculation galat lagi",
+    "Wrong amount paid — percentage mismatch with agreed slab",
+    "Mera calculation alag aa raha hai, aapka alag",
+    "Payout se zyada kat gaya, kya TDS issue hai?",
+    "Slab dispute — I should be on 1.2% but got paid at 0.9%",
+    "Calculation wrong hai, disbursement amount ke hisaab se nahi mila",
+    "Expected 18000 but received only 14500 — why?"
+  ],
+  "canonical_answer": "Payout amounts in our system are calculated based on a slab-based commission structure. The applicable payout percentage is determined by the disbursement amount of each individual loan case, the product category (e.g., Home Loan, Personal Loan, Business Loan), and the slab master in effect for the relevant payout month.\n\nFor example, a Business Loan disbursement of INR 10 lakhs may attract a different slab percentage than a disbursement of INR 25 lakhs. Partners should refer to the slab master communicated at the start of each month for accurate percentages.\n\nAdditionally, the gross payout is subject to the following deductions: (1) TDS at applicable rates (typically 5% for individuals, 10% for firms, subject to PAN submission), (2) Clawback recovery if any case disbursed in a previous month was foreclosed within the lock-in period, classified as NPA, or found in breach of policy, and (3) any prior-month adjustments communicated via recovery notice.\n\nIf you believe your payout is incorrect, please share your agent code, the specific app ID(s) in question, and your own calculation so the support team can verify against the slab master and MIS data. Discrepancies above INR 500 will be investigated by the finance team with a target resolution TAT of 5 working days.",
+  "required_fields": [
+    {
+      "field": "agent_code",
+      "description": "Unique DSA/partner agent code",
+      "example": "AG-004521"
+    },
+    {
+      "field": "app_id",
+      "description": "Loan application ID in B00XXXXXX format",
+      "example": "B00234871"
+    },
+    {
+      "field": "product",
+      "description": "Loan product type",
+      "example": "Business Loan"
+    },
+    {
+      "field": "disbursement_amount",
+      "description": "Actual disbursement amount as per lender, in INR",
+      "example": "1500000"
+    },
+    {
+      "field": "expected_payout",
+      "description": "Payout amount the partner expected, in INR",
+      "example": "18000"
+    },
+    {
+      "field": "actual_payout",
+      "description": "Payout amount actually received or reflected in payout sheet, in INR",
+      "example": "13500"
+    },
+    {
+      "field": "month",
+      "description": "Payout month in YYYY-MM format",
+      "example": "2025-03"
+    }
+  ],
+  "executive_checklist": [
+    "Collect all required fields — agent_code, app_id, product, disbursement_amount, expected_payout, actual_payout, and month",
+    "Pull the specific case from the payout sheet using app_id and verify the disbursement amount recorded matches what the partner states",
+    "Open the slab master for the relevant month and product — identify the applicable slab bracket for the disbursement amount",
+    "Calculate the gross payout independently: disbursement_amount × slab_percentage",
+    "Check if any clawback has been applied to this app_id — note the clawback amount and reason",
+    "Verify TDS deduction rate applied and confirm it matches the partner's PAN/entity type on record",
+    "If recalculated amount still does not match actual_payout and the difference is greater than INR 500, raise a discrepancy ticket to the finance team with slab screenshot attached",
+    "Communicate findings to partner within 24 hours with a clear breakdown of the calculation"
+  ],
+  "escalation_rule": "Escalate to the finance team if the slab is verified as correct and TDS/clawback are accounted for but the payout amount still does not reconcile after independent recalculation. Attach a screenshot of the slab master entry and the payout sheet row when escalating.",
+  "do_not": [
+    "Never confirm or quote a slab percentage to the partner over email or chat without first checking the current slab master document",
+    "Never promise a credit or adjustment of the disputed amount before the investigation is complete and finance has approved",
+    "Never share slab details or payout breakdowns of other agents under any circumstances",
+    "Never modify the disbursement amount in the payout sheet based on what the partner claims — always use MIS as the source of truth"
+  ],
+  "source_ticket_ids": ["ZD-2001", "ZD-2002", "ZD-2003", "ZD-2004", "ZD-2005", "ZD-2006"],
+  "version": 1,
+  "owner": "finance-ops@basic.in"
+}

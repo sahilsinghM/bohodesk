@@ -1,0 +1,61 @@
+{
+  "intent": "mis_payin_confirmation",
+  "title": "Case Not Reflecting in MIS / Pay-In Not Updated",
+  "question_patterns": [
+    "My case is not showing in MIS, what happened?",
+    "Lender ne disburse kar diya but MIS mein nahi dikha raha",
+    "Pay-in not reflecting for app ID B00234871",
+    "MIS update kab hoga? Kal disburse hua tha",
+    "Disbursement not showing in system even after 2 days",
+    "Case missing from MIS — lender confirmed disbursement",
+    "MIS mein entry nahi hai, payout kaise milega?",
+    "Where is my case in the management information system?"
+  ],
+  "canonical_answer": "The MIS (Management Information System) is updated based on pay-in data received from lenders. After a loan is disbursed by the lender, the disbursement data is transmitted to our systems and reconciled against the pay-in statement. This reconciliation cycle typically takes T+2 business days from the date of lender disbursement, where T is the disbursement date.\n\nFor example, if a loan is disbursed on Monday (and Monday is a business day), the case should appear in MIS by Wednesday end-of-day. Cases disbursed on Fridays or before public holidays may take an additional 1–2 days.\n\nCommon reasons for a case not appearing in MIS include: (1) Disbursement date being too recent (within the T+2 window), (2) Incorrect or misformatted app_id (must be in B00XXXXXX format — 8 digits after the prefix), (3) Lender reporting delay due to internal processing at the lender's end, (4) Case being held in lender suspense pending final documentation.\n\nIf a case is confirmed disbursed by the lender in writing but does not appear in MIS after 5 working days, the ops reconciliation team will need to manually verify with the lender's MIS team. Partners should provide the lender's disbursement confirmation (email or letter) to support this investigation.",
+  "required_fields": [
+    {
+      "field": "agent_code",
+      "description": "Partner's DSA agent code",
+      "example": "AG-004521"
+    },
+    {
+      "field": "app_id",
+      "description": "Loan application ID in B00XXXXXX format",
+      "example": "B00234871"
+    },
+    {
+      "field": "disbursement_date",
+      "description": "Date on which lender disbursed the loan, in YYYY-MM-DD format",
+      "example": "2025-03-10"
+    },
+    {
+      "field": "disbursement_amount",
+      "description": "Disbursement amount as confirmed by lender, in INR",
+      "example": "2500000"
+    },
+    {
+      "field": "lender_name",
+      "description": "Name of the lending institution",
+      "example": "HDFC Bank"
+    }
+  ],
+  "executive_checklist": [
+    "Collect app_id, lender_name, and disbursement_date from the partner",
+    "Search MIS using app_id with a date range from disbursement_date to disbursement_date + 3 working days",
+    "Verify that the app_id format is correct — must be B00 followed by exactly 6 digits (B00XXXXXX)",
+    "Cross-check the pay-in statement filtered by lender_name and the relevant date range to see if the case appears there",
+    "If the case is found in the pay-in statement but not yet mapped in MIS, flag it to the ops team for reconciliation and note the pay-in reference",
+    "If the case is not found in either pay-in or MIS, request the partner to share lender's written disbursement confirmation (email or official letter)",
+    "Confirm back to the partner within 24 hours with a status update and expected resolution timeline"
+  ],
+  "escalation_rule": "Escalate to the ops reconciliation team if the lender has confirmed disbursement in writing (email or letter) and the case is still not visible in MIS or pay-in statement after 5 working days from the disbursement date.",
+  "do_not": [
+    "Never add a case to the payout sheet based solely on partner's verbal claim — MIS confirmation is mandatory",
+    "Never accept verbal confirmation from the lender as sufficient — written confirmation (email or letter) is required",
+    "Never share MIS data, pay-in statements, or case details of other agents with the partner",
+    "Never manually create an MIS entry — all entries must come through the official reconciliation process"
+  ],
+  "source_ticket_ids": ["ZD-3001", "ZD-3002", "ZD-3003", "ZD-3004"],
+  "version": 1,
+  "owner": "mis-ops@basic.in"
+}

@@ -1,0 +1,63 @@
+{
+  "intent": "mapping_rm_change",
+  "title": "Agent Code Mapping and RM Change Request",
+  "question_patterns": [
+    "I want to change my RM",
+    "Please update my agent code mapping",
+    "Mera RM badal do",
+    "RM change request hai same team mein",
+    "Cross team RM transfer karna hai",
+    "New agent code activate karo mere liye",
+    "My relationship manager has changed, please update",
+    "Agent code dusre RM ke under move karna hai"
+  ],
+  "canonical_answer": "Agent code mapping changes and RM reassignments are processed by the DSA Ops team subject to the applicable approval workflow. There are two types of mapping changes: same-team transfers and cross-team transfers, each requiring a different approval chain.\n\nFor a same-team RM change, you will need written consent from your current RM confirming the transfer. Once the current RM's approval email is received by the support team, the mapping master is updated and the change takes effect from the requested effective date, typically within 3–5 working days.\n\nFor a cross-team transfer — where the partner moves from one RM's team to a different business team entirely — the process requires written approval from both the current RM and the receiving RM, followed by final sign-off from the DSA Head. This additional step ensures proper accountability for the partner's pipeline and payout history. Cross-team transfers therefore take 5–7 working days.\n\nNew agent code activations (for first-time onboarding) are handled separately through the KYC and onboarding flow.\n\nImportant: the effective date cannot be backdated. Mapping changes apply from the date specified in the approved request, and payouts for cases mapped before the effective date will continue to flow through the original RM's team.",
+  "required_fields": [
+    {
+      "field": "agent_code",
+      "description": "The agent's unique code in BASIC's system",
+      "example": "AGT-00421"
+    },
+    {
+      "field": "current_rm",
+      "description": "Full name and email of the current Relationship Manager",
+      "example": "Ravi Sharma — ravi.sharma@basic.in"
+    },
+    {
+      "field": "requested_rm",
+      "description": "Full name and email of the new Relationship Manager",
+      "example": "Priya Nair — priya.nair@basic.in"
+    },
+    {
+      "field": "reason",
+      "description": "Business reason for the RM change (same team or cross team)",
+      "example": "Current RM is leaving the team; partner reassigned to new RM in same cluster"
+    },
+    {
+      "field": "effective_date",
+      "description": "Requested effective date for the mapping change (cannot be backdated)",
+      "example": "2024-08-01"
+    }
+  ],
+  "executive_checklist": [
+    "Collect agent_code, current_rm, requested_rm, reason, and effective_date from the partner",
+    "Verify the agent_code is active (not inactive or suspended) in the mapping master",
+    "Confirm the current mapping in the mapping master and cross-check with partner's statement",
+    "Determine if this is a same-team or cross-team transfer by checking the team field for both RMs",
+    "For same-team transfer: request written approval email from current RM (CC the partner)",
+    "For cross-team transfer: request written approval from both current and requested RM, then route the thread to DSA Head for final sign-off",
+    "Once all approvals received, update the mapping master with new rm_name, rm_email, team, and effective_from",
+    "Send confirmation to partner with the effective date and updated RM contact details"
+  ],
+  "escalation_rule": "Cross-team transfers require DSA Head written approval before the mapping master is updated. Do not update the mapping until the DSA Head has explicitly approved via email or ticket comment. If DSA Head approval is delayed more than 3 working days, escalate with a reminder to dsa-head@basic.in.",
+  "do_not": [
+    "Never update the mapping master without all required approvals in writing",
+    "Never backdate the effective_from date under any circumstances",
+    "Never change the mapping for an agent code that shows as inactive or suspended",
+    "Never process a cross-team transfer based on verbal approval from any RM",
+    "Never share the mapping details of other agents with the requesting partner"
+  ],
+  "source_ticket_ids": ["ZD-5001", "ZD-5002", "ZD-5003"],
+  "version": 1,
+  "owner": "dsa-ops@basic.in"
+}
